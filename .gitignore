@@ -10,9 +10,14 @@ venv/
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Node modules
 node_modules/
+
+# Build
+dist/
+build/
 
 # Testing
 .pytest_cache/
