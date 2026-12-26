@@ -1,89 +1,61 @@
-
+from abc import ABC, abstractmethod
 from collections import namedtuple, Counter, defaultdict
-from datetime import datetime
 
 
-# Immutable data structure
-AuditEvent = namedtuple(
-    "AuditEvent",
-    [
-        "user_id",
-        "username",
-        "action",
-        "description",
-        "timestamp"
-    ]
+# 1. Immutable Data Structure
+LogEntry = namedtuple(
+    "LogEntry",
+    ["ip_address", "endpoint", "status_code"]
 )
 
 
-class AuditLogger:
-    def __init__(self):
-        self.events = []
-        self.activity_counter = Counter()
-        self.user_activities = defaultdict(list)
-        self.unique_users = set()
+# 2. Abstract Interface
+class ILogTracker(ABC):
 
-    def record_activity(
-        self,
-        user_id,
-        username,
-        action,
-        description
-    ):
-        event = AuditEvent(
-            user_id=user_id,
-            username=username,
-            action=action,
-            description=description,
-            timestamp=datetime.now().isoformat()
+    @abstractmethod
+    def record_log(self, entry: LogEntry):
+        pass
+
+    @abstractmethod
+    def get_frequency_by_status(self):
+        pass
+
+
+# 3. Memory Implementation
+class MemoryLogTracker(ILogTracker):
+
+    def __init__(self):
+        self.logs = []
+        self.status_counter = Counter()
+        self.endpoint_by_status = defaultdict(list)
+        self.unique_ips = set()
+
+    def record_log(self, entry: LogEntry):
+
+        self.logs.append(entry)
+
+        # Menghitung frekuensi status HTTP
+        self.status_counter[entry.status_code] += 1
+
+        # Mengelompokkan endpoint berdasarkan status
+        self.endpoint_by_status[entry.status_code].append(
+            entry.endpoint
         )
 
-        self.events.append(event)
-        self.activity_counter[action] += 1
-        self.user_activities[username].append(event)
-        self.unique_users.add(user_id)
+        # Mencatat IP unik
+        self.unique_ips.add(entry.ip_address)
 
-        return event
+    def get_frequency_by_status(self):
+        return dict(self.status_counter)
 
-    def get_all_events(self):
-        return self.events.copy()
+    def get_total_requests(self):
+        return len(self.logs)
 
-    def get_activity_summary(self):
-        return dict(self.activity_counter)
+    def get_endpoints_by_status(self):
+        return dict(self.endpoint_by_status)
 
-    def get_user_activities(self, username):
-        return self.user_activities.get(username, []).copy()
+    def get_unique_ip_count(self):
+        return len(self.unique_ips)
 
-    def get_unique_user_count(self):
-        return len(self.unique_users)
-
-
-# Pengujian sederhana
-if __name__ == "__main__":
-    audit = AuditLogger()
-
-    audit.record_activity(
-        1, "admin", "CREATE_ROOM",
-        "Admin menambahkan kamar A01"
-    )
-
-    audit.record_activity(
-        2, "penghuni01", "SUBMIT_COMPLAINT",
-        "Penghuni mengirim pengaduan"
-    )
-
-    audit.record_activity(
-        1, "admin", "VERIFY_PAYMENT",
-        "Admin memverifikasi pembayaran"
-    )
-
-    print("\n=== AUDIT LOG ONEKOST ===")
-
-    for event in audit.get_all_events():
-        print(event)
-
-    print("\n=== RINGKASAN AKTIVITAS ===")
-    print(audit.get_activity_summary())
-
-    print("\n=== JUMLAH PENGGUNA UNIK ===")
-    print(audit.get_unique_user_count())
+    def get_history(self):
+        return self.logs.copy()
