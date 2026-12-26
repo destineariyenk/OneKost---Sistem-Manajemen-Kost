@@ -270,7 +270,6 @@ if __name__ == "__main__":
     # PENGUJIAN DIP
     # ----------------------------------------------
 
-    # PENGUJIAN DIP
     print("\n=== PENGUJIAN DIP ===")
 
     pricing_service = RoomPricingService(
