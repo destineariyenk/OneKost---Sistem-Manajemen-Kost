@@ -54,7 +54,7 @@ def _read_page(name: str) -> str:
 def login_page():
     return HTMLResponse(_read_page("login.html"))
 
-
+# ssr
 @router.get("/ssr", include_in_schema=False)
 @router.get("/dashboard.html", include_in_schema=False)
 def admin_dashboard(request: Request, db: Session = Depends(get_db)):
@@ -123,7 +123,7 @@ def resident_dashboard(request: Request, db: Session = Depends(get_db)):
     html = html.replace("<body>", '<body data-rendering="ssr">', 1)
     return HTMLResponse(html)
 
-
+#csr
 @router.get("/csr", include_in_schema=False)
 def csr_demonstration():
     # Endpoint praktikum menggunakan halaman Manajemen Kamar yang memang
