@@ -32,7 +32,7 @@ class RentalRepository:
         )
 
         self.db.add(rental)
-        self.db.commit()
+        self.db.flush()
         self.db.refresh(rental)
 
         return rental
@@ -82,13 +82,17 @@ class RentalRepository:
 
         return total_outstanding
 
-
-
     def complete_checkout(self, rental):
         rental.aktif = False
         rental.tgl_keluar = date.today()
 
-        self.db.commit()
+        self.db.flush()
         self.db.refresh(rental)
 
         return rental
+
+    def commit(self):
+        self.db.commit()
+
+    def rollback(self):
+        self.db.rollback()

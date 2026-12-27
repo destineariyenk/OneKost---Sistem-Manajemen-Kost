@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Login Sistem Manajemen Kost OneKost">
+
+    <title>Login | OneKost</title>
+
+    <link rel="stylesheet" href="../public/css/login.css">
+
+    <script src="../public/js/auth.js" defer></script>
+    <script src="../public/js/login.js" defer></script>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-brand">
+
+            <div class="brand-row">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
+                </div>
+                <strong>OneKost</strong>
+            </div>
+
+            <div class="brand-content">
+                <p class="brand-tag">Sistem Manajemen Kost</p>
+                <h1>Urus kost jadi<br><span>lebih rapi.</span></h1>
+                <p class="brand-description">
+                    Kelola hunian, penghuni, penyewaan,
+                    dan pembayaran dalam satu sistem.
+                </p>
+
+                <svg class="brand-art" viewBox="0 0 420 210" aria-hidden="true">
+                    <circle cx="352" cy="46" r="24" fill="#F6C66A"/>
+                    <rect x="36" y="86" width="104" height="112" rx="8" fill="#43454F"/>
+                    <rect x="132" y="38" width="156" height="160" rx="10" fill="#F47745"/>
+                    <rect x="280" y="104" width="100" height="94" rx="8" fill="#F9A078"/>
+                    <g fill="#FFE2D3">
+                        <rect x="154" y="62" width="30" height="28" rx="4"/><rect x="195" y="62" width="30" height="28" rx="4"/><rect x="236" y="62" width="30" height="28" rx="4"/>
+                        <rect x="154" y="106" width="30" height="28" rx="4"/><rect x="195" y="106" width="30" height="28" rx="4"/><rect x="236" y="106" width="30" height="28" rx="4"/>
+                        <rect x="56" y="106" width="26" height="24" rx="4"/><rect x="96" y="106" width="26" height="24" rx="4"/>
+                        <rect x="56" y="146" width="26" height="24" rx="4"/><rect x="298" y="122" width="26" height="24" rx="4"/><rect x="338" y="122" width="26" height="24" rx="4"/>
+                    </g>
+                    <path d="M192 198v-36a18 18 0 0 1 36 0v36z" fill="#292B32"/>
+                    <rect x="12" y="196" width="396" height="6" rx="3" fill="#5A5C66"/>
+                </svg>
+            </div>
+
+            <div class="brand-footer">© 2026 OneKost Management System</div>
+        </section>
+
+
+        <section class="login-form-section">
+
+            <div class="login-card">
+
+                <div class="mobile-logo">
+                    <div class="brand-logo">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+                            <path d="m3 10 9-7 9 7"/>
+                            <path d="M5 9v12h14V9"/>
+                            <path d="M9 21v-7h6v7"/>
+                        </svg>
+                    </div>
+
+                    <strong>OneKost</strong>
+                </div>
+
+                <div class="login-heading">
+                    <span class="eyebrow">SELAMAT DATANG KEMBALI</span>
+
+                    <h2>Masuk ke Akun</h2>
+
+                    <p>
+                        Gunakan email dan password yang terdaftar.
+                    </p>
+                </div>
+
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">Alamat Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Masukkan email Anda"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Masukkan password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Tampilkan password"
+                            >
+                                Lihat
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="loginMessage"
+                        class="login-message"
+                        role="alert"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-button"
+                    >
+                        Masuk ke OneKost
+                    </button>
+
+                </form>
+
+
+                <div class="login-footer">
+                    <span>OneKost Management System</span>
+                    <span>Admin & Penghuni</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

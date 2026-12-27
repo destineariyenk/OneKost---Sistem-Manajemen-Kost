@@ -1,6 +1,14 @@
-from sqlalchemy import String, ForeignKey, Numeric, Date
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from datetime import date
+
+from sqlalchemy import (
+    String,
+    ForeignKey,
+    Numeric,
+    Date,
+    UniqueConstraint
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.core.database import Base
 
@@ -8,7 +16,18 @@ from backend.core.database import Base
 class Tagihan(Base):
     __tablename__ = "tagihan"
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    __table_args__ = (
+        UniqueConstraint(
+            "sewa_id",
+            "periode",
+            name="uq_tagihan_sewa_periode"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
 
     sewa_id: Mapped[int] = mapped_column(
         ForeignKey("sewa.id"),
@@ -16,15 +35,19 @@ class Tagihan(Base):
     )
 
     periode: Mapped[date] = mapped_column(
-        Date, nullable=False
+        Date,
+        nullable=False
     )
 
     jumlah: Mapped[float] = mapped_column(
-        Numeric(12, 2), nullable=False
+        Numeric(12, 2),
+        nullable=False
     )
 
     status: Mapped[str] = mapped_column(
-        String(20), nullable=False, default="belum_bayar"
+        String(20),
+        nullable=False,
+        default="belum_bayar"
     )
 
     sewa = relationship(

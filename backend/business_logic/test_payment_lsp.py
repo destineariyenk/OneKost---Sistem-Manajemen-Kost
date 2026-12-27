@@ -1,38 +1,64 @@
+
 from decimal import Decimal
+
+import pytest
+
+from backend.business_logic.exceptions import (
+    PembayaranTidakValidError
+)
 
 from backend.business_logic.payment_methods.bank_transfer import (
     BankTransferPayment
 )
+
 from backend.business_logic.payment_methods.e_wallet import (
     EWalletPayment
 )
+
 from backend.business_logic.payment_methods.cash import (
     CashPayment
 )
 
 
-def test_payment_method(payment_method):
-    amount = Decimal("100000")
-
-    payment_method.validate(amount)
-
-    print(
-        f"{payment_method.method_name}: "
-        f"Validasi berhasil untuk Rp{amount:,.0f}"
-    )
-
-
-if __name__ == "__main__":
-
-    payment_methods = [
+@pytest.fixture(
+    params=[
         BankTransferPayment(),
         EWalletPayment(),
         CashPayment()
+    ],
+    ids=[
+        "bank-transfer",
+        "e-wallet",
+        "cash"
     ]
+)
+def payment_method(request):
+    return request.param
 
-    print("=== PENGUJIAN LSP ===")
 
-    for method in payment_methods:
-        test_payment_method(method)
+def test_payment_method_valid(payment_method):
 
-    print("\nSeluruh implementasi memenuhi kontrak PaymentMethod.")
+    amount = Decimal("100000")
+
+    result = payment_method.validate(amount)
+
+    assert result is None
+    assert payment_method.method_name
+
+
+def test_payment_method_rejects_zero(payment_method):
+
+    with pytest.raises(PembayaranTidakValidError):
+        payment_method.validate(Decimal("0"))
+
+
+def test_payment_method_rejects_negative(payment_method):
+
+    with pytest.raises(PembayaranTidakValidError):
+        payment_method.validate(Decimal("-10000"))
+
+
+def test_payment_method_rejects_infinity(payment_method):
+
+    with pytest.raises(PembayaranTidakValidError):
+        payment_method.validate(Decimal("Infinity"))

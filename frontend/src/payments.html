@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pembayaran | OneKost</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../public/css/dashboard.css">
+    <link rel="stylesheet" href="../public/css/layout.css">
+    <link rel="stylesheet" href="../public/css/admin-pages.css">
+
+    <!-- JavaScript -->
+    <script src="../public/js/auth.js" defer></script>
+    <script src="../public/js/sidebar.js" defer></script>
+    <script src="../public/js/admin-data.js" defer></script>
+    <script src="../public/js/payments.js" defer></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="m3 10 9-7 9 7"/>
+                        <path d="M5 9v12h14V9"/>
+                        <path d="M9 21v-7h6v7"/>
+                    </svg>
+                </div>
+
+                <span class="brand-name">OneKost</span>
+            </a>
+
+            <div class="sidebar-label">MENU UTAMA</div>
+
+            <nav class="nav-menu">
+                <!-- Menu diisi oleh sidebar.js -->
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+
+                    <div class="admin-info">
+                        <strong id="adminEmail">Administrator</strong>
+                        <span>Admin OneKost</span>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="sidebar-logout"
+                    id="logoutButton"
+                    title="Keluar">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <path d="m16 17 5-5-5-5"/>
+                        <path d="M21 12H9"/>
+                    </svg>
+
+                    <span>Keluar</span>
+                </button>
+
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+                <div>
+                    <h1>Pembayaran</h1>
+                    <p class="page-subtitle">
+                        Periksa pengajuan dan verifikasi pembayaran penghuni.
+                    </p>
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <section class="dashboard-content">
+
+                <div id="notice" class="notice" hidden></div>
+
+
+                <!-- SUMMARY CARDS -->
+                <div class="summary-grid three">
+
+                    <!-- TOTAL TRANSAKSI -->
+                    <article class="summary-card">
+
+                        <div class="card-top">
+                            <span class="card-label">
+                                Total Transaksi
+                            </span>
+
+                            <div class="card-icon blue">
+                                <svg class="ic" viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+                                    <rect x="3" y="6" width="18" height="14" rx="2"/>
+                                    <path d="M3 10h18"/>
+                                    <path d="M6 6l10-3 1 3"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h3 id="totalCount">-</h3>
+                        <p>Semua pengajuan pembayaran</p>
+
+                    </article>
+
+
+                    <!-- MENUNGGU VERIFIKASI -->
+                    <article class="summary-card">
+
+                        <div class="card-top">
+                            <span class="card-label">
+                                Menunggu Verifikasi
+                            </span>
+
+                            <div class="card-icon orange">
+                                <svg class="ic" viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h3 id="secondaryCount">-</h3>
+                        <p>Perlu diperiksa</p>
+
+                    </article>
+
+
+                    <!-- TERAKHIR DIPERBARUI -->
+                    <article class="summary-card">
+
+                        <div class="card-top">
+                            <span class="card-label">
+                                Terakhir Diperbarui
+                            </span>
+
+                            <div class="card-icon purple">
+                                <svg class="ic" viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h3 id="lastUpdated" class="small">-</h3>
+                        <p>Waktu muat data</p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- PAYMENT TABLE -->
+                <section class="panel">
+
+                    <!-- PANEL HEADER -->
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Daftar Pembayaran</h3>
+                            <p>
+                                Data transaksi dan verifikasi pembayaran penghuni.
+                            </p>
+                        </div>
+
+                        <span class="table-count" id="rowCount">
+                            0 Transaksi
+                        </span>
+
+                    </div>
+
+
+                    <!-- SEARCH AND FILTER -->
+                    <div class="toolbar">
+
+                        <input
+                            id="searchInput"
+                            type="search"
+                            placeholder="Cari nama penghuni atau kode transaksi..."
+                            aria-label="Cari pembayaran"
+                        >
+
+                        <select
+                            id="statusFilter"
+                            aria-label="Filter status">
+
+                            <option value="">Semua Status</option>
+                            <option value="menunggu">Menunggu</option>
+                            <option value="terverifikasi">Terverifikasi</option>
+                            <option value="ditolak">Ditolak</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TABLE -->
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID / KODE</th>
+                                    <th>PENGHUNI</th>
+                                    <th>PERIODE</th>
+                                    <th>JUMLAH</th>
+                                    <th>METODE</th>
+                                    <th>STATUS</th>
+                                    <th>AKSI</th>
+                                </tr>
+                            </thead>
+
+                            <tbody
+                                id="tableBody"
+                                data-unit="Transaksi">
+
+                                <tr>
+                                    <td colspan="7" class="empty">
+                                        Memuat data pembayaran...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- TABLE FOOTER -->
+                    <div class="table-bottom">
+
+                        <span id="tableInfo">
+                            Menampilkan 0 data
+                        </span>
+
+                        <button
+                            type="button"
+                            class="refresh-button"
+                            id="refreshButton">
+
+                            ↻ Muat Ulang
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+
+                    <span>© 2026 OneKost Admin Dashboard</span>
+
+                    <span>OneKost Management System</span>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+</body>
+</html>

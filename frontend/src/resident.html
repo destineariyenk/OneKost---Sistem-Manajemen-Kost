@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Penghuni | OneKost</title>
+
+    <link rel="stylesheet" href="../public/css/resident.css">
+    <link rel="stylesheet" href="../public/css/layout.css">
+
+    <script src="../public/js/auth.js" defer></script>
+    <script src="../public/js/sidebar.js" defer></script>
+    <script src="../public/js/resident.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="resident.html">
+            <span class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
+            </span>
+            <span class="brand-name">OneKost</span>
+        </a>
+
+        <p class="sidebar-label">MENU UTAMA</p>
+
+        <nav class="nav-menu">
+            <!-- diisi oleh sidebar.js -->
+        </nav>
+
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="admin-avatar">P</div>
+                <div class="admin-info">
+                    <strong id="residentEmail">Penghuni</strong>
+                    <span>Penghuni OneKost</span>
+                </div>
+            </div>
+            <button type="button" class="sidebar-logout" id="logoutButton" title="Keluar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                <span>Keluar</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard Penghuni</h1>
+                <p class="page-subtitle">
+                    Informasi kamar, tagihan, dan pembayaran Anda.
+                </p>
+            </div>
+
+        </header>
+
+
+        <section class="resident-content">
+
+            <!-- WELCOME -->
+            <div class="welcome">
+                <div class="welcome-text">
+                    <small>ONEKOST RESIDENT PORTAL</small>
+                    <h2 id="welcomeName">Selamat datang</h2>
+                    <p>Kelola informasi hunian dan pembayaran Anda.</p>
+                    <span class="welcome-date" id="todayDate"></span>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-top">
+                        <span>Tagihan terbayar</span>
+                        <strong id="paidPercent">—</strong>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="paidBar"></div></div>
+                    <a href="#bayar" class="hero-button">Bayar Sekarang →</a>
+                </div>
+            </div>
+
+
+            <!-- SUMMARY -->
+            <div class="resident-grid">
+
+                <article>
+                    <div class="card-top"><span>Kamar</span><i class="card-icon coral"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1"/></svg></i></div>
+                    <strong id="roomNumber">—</strong>
+                    <small id="roomType">Informasi kamar</small>
+                </article>
+
+                <article>
+                    <div class="card-top"><span>Harga Sewa</span><i class="card-icon green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1"/></svg></i></div>
+                    <strong id="roomPrice">—</strong>
+                    <small>Per periode sewa</small>
+                </article>
+
+                <article>
+                    <div class="card-top"><span>Total Tagihan</span><i class="card-icon orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i></div>
+                    <strong id="billTotal">—</strong>
+                    <small id="billStatus">Status tagihan</small>
+                </article>
+
+                <article>
+                    <div class="card-top"><span>Sisa Tagihan</span><i class="card-icon purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></i></div>
+                    <strong id="billRemaining">—</strong>
+                    <small>Belum terbayar</small>
+                </article>
+
+            </div>
+
+
+            <div class="resident-columns">
+
+            <!-- TAGIHAN -->
+            <section class="panel" id="tagihan">
+
+                <div class="panel-head">
+
+                    <div>
+                        <h3>Tagihan Saya</h3>
+                        <p>Daftar tagihan dari penyewaan aktif.</p>
+                    </div>
+
+                    <button id="refreshButton">
+                        Muat Ulang
+                    </button>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Periode</th>
+                                <th>Jumlah</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="billsBody">
+                            <tr>
+                                <td colspan="3">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORM PEMBAYARAN -->
+            <section class="panel" id="bayar">
+
+                <div class="panel-head">
+                    <div>
+                        <h3>Ajukan Pembayaran</h3>
+                        <p>Pilih tagihan dan metode pembayaran.</p>
+                    </div>
+                </div>
+
+                <form id="paymentForm" class="payment-form">
+
+                    <label>
+                        Tagihan
+
+                        <select id="billSelect" required>
+                            <option value="">Memuat tagihan...</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Metode Pembayaran
+
+                        <select id="paymentMethod" required>
+                            <option value="Bank Transfer">
+                                Bank Transfer
+                            </option>
+
+                            <option value="E-Wallet">
+                                E-Wallet
+                            </option>
+
+                            <option value="Tunai">
+                                Tunai
+                            </option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Jumlah Pembayaran (Rp)
+
+                        <input
+                            type="number"
+                            id="paymentAmount"
+                            min="1"
+                            step="1"
+                            placeholder="Masukkan jumlah"
+                            required
+                        >
+                    </label>
+
+                    <button type="submit" id="paymentButton">
+                        Ajukan Pembayaran
+                    </button>
+
+                </form>
+
+                <p id="feedback" role="status"></p>
+
+            </section>
+
+
+            </div>
+
+            <!-- RIWAYAT PEMBAYARAN -->
+            <section class="panel" id="riwayat">
+
+                <div class="panel-head">
+
+                    <div>
+                        <h3>Riwayat Pembayaran</h3>
+                        <p>Status pengajuan dan verifikasi pembayaran.</p>
+                    </div>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kode</th>
+                                <th>Jumlah</th>
+                                <th>Metode</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentsBody">
+                            <tr>
+                                <td colspan="4">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer class="resident-footer">© 2026 OneKost. Sistem Manajemen Kost.</footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

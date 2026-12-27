@@ -22,3 +22,7 @@ class PembayaranTidakValidError(BusinessRuleError):
 class DataTidakDitemukanError(BusinessRuleError):
     """Data yang diminta tidak ditemukan."""
     pass
+
+class AksesDitolakError(BusinessRuleError):
+    """Pengguna mencoba mengakses data milik pengguna lain."""
+    pass

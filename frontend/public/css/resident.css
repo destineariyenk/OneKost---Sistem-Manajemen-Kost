@@ -1,0 +1,87 @@
+/* ONEKOST - DASHBOARD PENGHUNI (gaya sama dengan dashboard admin) */
+html { scroll-behavior: smooth; }
+.resident-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 29px 36px 24px; max-width: 1720px; }
+
+.welcome {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    padding: 30px; border-radius: 18px; color: #FFFFFF;
+    background: radial-gradient(circle at 88% 0%, rgba(244,119,69,.55), transparent 48%), #292B32;
+}
+.welcome small { color: #FF9C73; font-size: 10px; font-weight: 750; letter-spacing: 1.8px; }
+.welcome h2 { margin: 8px 0 4px; font-size: 27px; letter-spacing: -.6px; overflow-wrap: anywhere; }
+.welcome p { color: #D5D6DB; font-size: 13px; }
+.welcome-date { display: inline-block; margin-top: 16px; padding: 6px 12px; border-radius: 20px; background: rgba(255,255,255,.10); font-size: 11px; }
+.progress-card { width: 290px; max-width: 100%; padding: 18px; border-radius: 14px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); }
+.progress-top { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; color: #D5D6DB; }
+.progress-top strong { font-size: 24px; color: #FFFFFF; }
+.progress-track { height: 9px; margin: 11px 0 15px; border-radius: 9px; background: rgba(255,255,255,.16); overflow: hidden; }
+.progress-fill { width: 0; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #F47745, #FFC29F); transition: width .6s; }
+.hero-button { display: block; padding: 10px; border-radius: 9px; background: #F47745; color: #FFFFFF; text-align: center; text-decoration: none; font-size: 12px; font-weight: 700; }
+.hero-button:hover { background: #E96535; }
+
+.resident-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.resident-grid article, .panel {
+    background: #FFFFFF; border: 1px solid #ECE8E5; border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(41,43,50,.045); min-width: 0;
+}
+.resident-grid article { padding: 20px; min-height: 145px; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #777777; font-size: 12px; font-weight: 600; }
+.card-icon { width: 37px; height: 37px; flex: 0 0 37px; display: flex; align-items: center; justify-content: center; border-radius: 11px; font-style: normal; font-size: 18px; }
+.card-icon.coral { background: #FFF0E9; color: #F47745; }
+.card-icon.green { background: #E8F5EF; color: #269B70; }
+.card-icon.orange { background: #FFF5E5; color: #D99A32; }
+.card-icon.purple { background: #F7EFF6; color: #B77EAD; }
+.resident-grid article strong { display: block; margin: 12px 0 5px; font-size: 25px; letter-spacing: -.6px; line-height: 1.2; overflow-wrap: anywhere; }
+.resident-grid article small { display: block; color: #777777; font-size: 11px; }
+
+.resident-columns { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr); gap: 18px; align-items: start; }
+.panel { padding: 21px; scroll-margin-top: 16px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.panel-head h3 { font-size: 15px; }
+.panel-head p { margin-top: 3px; color: #777777; font-size: 12px; }
+.panel-head button { padding: 9px 14px; border: 1px solid #F6D5C6; border-radius: 9px; background: #FFFFFF; color: #E96535; font: 650 12px inherit; font-family: inherit; cursor: pointer; }
+.panel-head button:hover { background: #FFF3ED; }
+
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid #F0ECE9; border-radius: 10px; }
+.table-wrap table { width: 100%; border-collapse: collapse; }
+.table-wrap th, .table-wrap td { padding: 14px 13px; text-align: left; white-space: nowrap; }
+.table-wrap th { background: #FFF8F4; color: #777777; font-size: 10px; letter-spacing: .65px; text-transform: uppercase; }
+.table-wrap td { border-top: 1px solid #F0ECE9; font-size: 12px; }
+.table-wrap tbody tr:hover { background: #FFFBF8; }
+.status-badge { display: inline-block; padding: 5px 10px; border-radius: 7px; font-size: 10px; font-weight: 700; text-transform: capitalize; }
+.status-badge.success { background: #E8F5EF; color: #197A55; }
+.status-badge.warning { background: #FFF5E5; color: #986719; }
+.status-badge.danger { background: #FCEBE9; color: #B83E39; }
+.status-badge.neutral { background: #F0ECE9; color: #666A72; }
+
+.payment-form { display: grid; gap: 14px; }
+.payment-form label { display: grid; gap: 7px; font-size: 12px; font-weight: 650; min-width: 0; }
+.payment-form input, .payment-form select { width: 100%; min-width: 0; height: 43px; padding: 0 12px; border: 1px solid #E5E0DD; border-radius: 9px; background: #FFFFFF; color: #292B32; font-family: inherit; font-size: 12px; outline: none; }
+.payment-form input:focus, .payment-form select:focus { border-color: #F47745; box-shadow: 0 0 0 3px rgba(244,119,69,.12); }
+.payment-form button { height: 44px; border: 0; border-radius: 9px; background: #F47745; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.payment-form button:hover { background: #E96535; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+#feedback { margin-top: 12px; font-size: 12px; }
+#feedback.success { color: #197A55; }
+#feedback.error { color: #B83E39; }
+.resident-footer { color: #929292; font-size: 11px; padding-top: 6px; }
+
+@media (max-width: 1200px) {
+    .resident-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .resident-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) { .resident-content { padding: 22px 17px; } }
+@media (max-width: 520px) {
+    .resident-content { padding: 14px 10px; }
+    .resident-grid { grid-template-columns: minmax(0, 1fr); }
+    .welcome { padding: 20px; }
+    .welcome h2 { font-size: 21px; }
+    .panel { padding: 15px; }
+    .panel-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* Semua panel selebar halaman */
+.resident-columns { grid-template-columns: minmax(0, 1fr); }
+.payment-form { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
+.payment-form button { padding: 0 22px; height: 43px; }
+@media (max-width: 1000px) { .payment-form { grid-template-columns: minmax(0, 1fr); } }

@@ -1,4 +1,6 @@
 
+from datetime import date
+
 from backend.business_logic.exceptions import (
     KamarTerisiError,
     TunggakanBelumLunasError,
@@ -8,11 +10,18 @@ from backend.business_logic.exceptions import (
 
 class RentalService:
 
-    def __init__(self, rental_repository, room_repository):
+    def __init__(
+        self,
+        rental_repository,
+        room_repository,
+        tagihan_service
+    ):
         self.rental_repository = rental_repository
         self.room_repository = room_repository
+        self.tagihan_service = tagihan_service
 
     # BR-01: Kamar yang sedang terisi tidak dapat disewakan
+    # BR-03: Tagihan pertama dibuat otomatis
     def create_rental(self, kamar_id, penghuni_id, tgl_masuk):
 
         room = self.room_repository.get_by_id(kamar_id)
@@ -32,11 +41,28 @@ class RentalService:
                 "Kamar tidak dapat disewakan karena masih terisi."
             )
 
-        return self.rental_repository.create(
-            kamar_id=kamar_id,
-            penghuni_id=penghuni_id,
-            tgl_masuk=tgl_masuk
-        )
+        try:
+            rental = self.rental_repository.create(
+                kamar_id=kamar_id,
+                penghuni_id=penghuni_id,
+                tgl_masuk=tgl_masuk
+            )
+
+            # Membuat tagihan untuk periode yang sudah dimulai.
+            # Jika tanggal masuk masih di masa depan,
+            # tagihan akan dibuat oleh scheduler saat tanggalnya tiba.
+            self.tagihan_service.generate_bills_for_rental(
+                rental_id=rental.id,
+                today=date.today(),
+                commit=False
+            )
+
+            self.rental_repository.commit()
+            return rental
+
+        except Exception:
+            self.rental_repository.rollback()
+            raise
 
     # BR-02: Penghuni dengan tunggakan tidak dapat checkout
     def checkout_resident(self, penghuni_id):
@@ -62,4 +88,15 @@ class RentalService:
                 f"sebesar Rp{outstanding:,.2f}."
             )
 
-        return self.rental_repository.complete_checkout(rental)
+        try:
+            rental = self.rental_repository.complete_checkout(
+                rental
+            )
+
+            self.rental_repository.commit()
+
+            return rental
+
+        except Exception:
+            self.rental_repository.rollback()
+            raise

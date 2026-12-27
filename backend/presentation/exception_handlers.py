@@ -1,12 +1,13 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
-from sqlalchemy.exc import SQLAlchemyError
 from fastapi.encoders import jsonable_encoder
+from sqlalchemy.exc import SQLAlchemyError
 
 from backend.business_logic.exceptions import (
     BusinessRuleError,
-    DataTidakDitemukanError
+    DataTidakDitemukanError,
+    AksesDitolakError
 )
 
 
@@ -22,6 +23,20 @@ def register_exception_handlers(app: FastAPI):
             content={
                 "success": False,
                 "error": "DATA_NOT_FOUND",
+                "message": str(exc)
+            }
+        )
+
+    # Akses ditolak
+    @app.exception_handler(AksesDitolakError)
+    async def forbidden_handler(
+        request: Request, exc: AksesDitolakError
+    ):
+        return JSONResponse(
+            status_code=403,
+            content={
+                "success": False,
+                "error": "FORBIDDEN",
                 "message": str(exc)
             }
         )

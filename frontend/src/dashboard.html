@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OneKost Admin Dashboard - Sistem Manajemen Kost">
+    <title>Dashboard Admin | OneKost</title>
+
+    <link rel="stylesheet" href="../public/css/dashboard.css">
+    <link rel="stylesheet" href="../public/css/layout.css">
+    <script src="../public/js/auth.js" defer></script>
+    <script src="../public/js/sidebar.js" defer></script>
+    <script src="../public/js/dashboard.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+        <a href="dashboard.html" class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </div>
+            <span class="brand-name">OneKost</span>
+        </a>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="nav-menu">
+            <!-- diisi oleh sidebar.js -->
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div class="admin-info">
+                    <strong id="adminEmail">Administrator</strong>
+                    <span>Admin OneKost</span>
+                </div>
+            </div>
+            <button type="button" class="sidebar-logout" id="logoutButton" title="Keluar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                <span>Keluar</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="page-subtitle">Selamat datang di sistem manajemen OneKost.</p>
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <section class="dashboard-content">
+
+                <!-- PAGE INTRO -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Ringkasan Overview</h2>
+                        <p>Pantau kondisi operasional dan keuangan kost.</p>
+                    </div>
+
+                    <button class="refresh-button" id="refreshButton">
+                        ↻ Refresh Data
+                    </button>
+                </div>
+
+
+                <!-- SUMMARY CARDS -->
+                <div class="summary-grid">
+
+                    <article class="summary-card">
+                        <div class="card-top">
+                            <span class="card-label">Total Kamar</span>
+                            <div class="card-icon blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1"/></svg></div>
+                        </div>
+
+                        <h3 id="totalRooms">-</h3>
+                        <p>Seluruh kamar kost</p>
+                    </article>
+
+
+                    <article class="summary-card">
+                        <div class="card-top">
+                            <span class="card-label">Kamar Terisi</span>
+                            <div class="card-icon green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m16 11 2 2 4-4"/></svg></div>
+                        </div>
+
+                        <h3 id="occupiedRooms">-</h3>
+                        <p>Kamar dengan sewa aktif</p>
+                    </article>
+
+
+                    <article class="summary-card">
+                        <div class="card-top">
+                            <span class="card-label">Kamar Tersedia</span>
+                            <div class="card-icon orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+                        </div>
+
+                        <h3 id="availableRooms">-</h3>
+                        <p>Kamar belum disewa</p>
+                    </article>
+
+
+                    <article class="summary-card">
+                        <div class="card-top">
+                            <span class="card-label">Penghuni Aktif</span>
+                            <div class="card-icon purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8"/><path d="M18 14.5a7 7 0 0 1 4 6.5"/></svg></div>
+                        </div>
+
+                        <h3 id="activeResidents">-</h3>
+                        <p>Penghuni dengan sewa aktif</p>
+                    </article>
+
+                </div>
+
+
+                <!-- FINANCIAL SUMMARY -->
+                <div class="financial-grid">
+
+                    <article class="financial-card revenue-card">
+                        <div class="financial-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+                        <div>
+                            <span>Pendapatan Bulan Ini</span>
+                            <h3 id="monthlyRevenue">Rp0</h3>
+                            <p>Pembayaran terverifikasi</p>
+                        </div>
+                    </article>
+
+
+                    <article class="financial-card outstanding-card">
+                        <div class="financial-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></div>
+                        <div>
+                            <span>Total Tunggakan</span>
+                            <h3 id="totalOutstanding">Rp0</h3>
+                            <p>Sisa seluruh tagihan</p>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- CHART AND PAYMENT STATUS -->
+                <div class="content-grid">
+
+                    <section class="panel chart-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Grafik Pembayaran</h3>
+                                <p>Tren pembayaran terverifikasi</p>
+                            </div>
+
+                            <select id="chartPeriod">
+                                <option value="6">6 Bulan</option>
+                                <option value="12">12 Bulan</option>
+                                <option value="24">24 Bulan</option>
+                            </select>
+                        </div>
+
+                        <div class="chart-container" id="paymentChart">
+                            <div class="loading-state">
+                                Memuat grafik pembayaran...
+                            </div>
+                        </div>
+
+                    </section>
+
+
+                    <section class="panel occupancy-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Ringkasan Kamar</h3>
+                                <p>Distribusi kondisi kamar</p>
+                            </div>
+                        </div>
+
+                        <div class="occupancy-content">
+
+                            <div class="occupancy-chart" id="occupancyChart">
+                                <div class="occupancy-center">
+                                    <strong id="occupancyPercentage">0%</strong>
+                                    <span>Terisi</span>
+                                </div>
+                            </div>
+
+                            <div class="occupancy-legend">
+
+                                <div class="legend-item">
+                                    <span class="legend-dot occupied-dot"></span>
+                                    <span>Kamar Terisi</span>
+                                    <strong id="legendOccupied">0</strong>
+                                </div>
+
+                                <div class="legend-item">
+                                    <span class="legend-dot available-dot"></span>
+                                    <span>Kamar Tersedia</span>
+                                    <strong id="legendAvailable">0</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RECENT PAYMENTS -->
+                <section class="panel payments-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Pembayaran Terbaru</h3>
+                            <p>Riwayat transaksi penghuni OneKost</p>
+                        </div>
+
+                        <span class="table-count" id="paymentCount">
+                            0 Transaksi
+                        </span>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>KODE TRANSAKSI</th>
+                                    <th>PENGHUNI</th>
+                                    <th>KAMAR</th>
+                                    <th>METODE</th>
+                                    <th>NOMINAL</th>
+                                    <th>STATUS</th>
+                                    <th>TANGGAL VERIFIKASI</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="paymentTableBody">
+
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        Memuat data pembayaran...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+                    <span>© 2026 OneKost Admin Dashboard</span>
+                    <span>OneKost Management System</span>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

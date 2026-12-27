@@ -1,0 +1,162 @@
+/* =========================================================
+   ONEKOST - LAYOUT BERSAMA (sidebar dan header)
+   Dipasang SETELAH CSS halaman, di semua halaman.
+   ========================================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { background: #F7F7F7; color: #292B32; font-size: 14px; -webkit-font-smoothing: antialiased; }
+
+body { line-height: 1.5; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+
+/* Sidebar: tetap di tempat saat halaman digulir */
+body .sidebar {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 258px;
+    min-width: 258px;
+    padding: 28px 17px 20px;
+    display: flex;
+    flex-direction: column;
+    background: #292B32;
+    color: #FFFFFF;
+    border: 0;
+    overflow-y: auto;
+    z-index: 10;
+}
+body .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 54px 8px;
+    padding: 0;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+body .brand-icon {
+    width: 44px; height: 44px;
+    flex: 0 0 44px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 13px;
+    background: #F47745;
+    color: #FFFFFF;
+    box-shadow: 0 5px 14px rgba(244, 119, 69, .22);
+}
+body .brand-icon svg { width: 27px; height: 27px; display: block; }
+body .brand-name { font-size: 19px; font-weight: 750; letter-spacing: -.35px; }
+
+body .sidebar-label {
+    margin: 0 0 13px;
+    padding: 0 12px;
+    color: #9EA2AD;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.45px;
+}
+body .nav-menu { display: flex; flex-direction: column; gap: 6px; }
+body .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 45px;
+    padding: 12px 13px;
+    border-radius: 10px;
+    color: #C8CAD1;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+body .nav-link:hover { background: #383A42; color: #FFFFFF; }
+body .nav-link.active {
+    background: #F47745;
+    color: #FFFFFF;
+    font-weight: 650;
+    box-shadow: 0 5px 14px rgba(244, 119, 69, .18);
+}
+body .nav-icon { width: 21px; text-align: center; font-size: 16px; }
+
+body .sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 17px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, .10);
+}
+body .admin-profile { display: flex; align-items: center; justify-content: flex-start; gap: 11px; padding: 0 5px; }
+body .admin-avatar {
+    width: 38px; height: 38px;
+    flex: 0 0 38px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: #FFE2D3;
+    color: #E96535;
+    font-weight: 750;
+}
+body .admin-info { display: block; min-width: 0; }
+body .admin-info strong,
+body .admin-info span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body .admin-info strong { font-size: 12px; color: #FFFFFF; }
+body .admin-info span { font-size: 11px; color: #B8BBC5; }
+
+body .sidebar-logout {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; min-height: 42px;
+    border: 1px solid rgba(244, 119, 69, .45);
+    border-radius: 10px;
+    background: rgba(244, 119, 69, .10);
+    color: #FFB596;
+    font: 650 13px Inter, "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+    transition: background .18s, color .18s;
+}
+body .sidebar-logout:hover { background: #F47745; border-color: #F47745; color: #FFFFFF; }
+body .sidebar-logout svg { width: 17px; height: 17px; flex: 0 0 17px; }
+
+/* Area konten dan header */
+body .main-content {
+    margin-left: 258px;
+    width: calc(100% - 258px);
+    min-width: 0;
+    padding: 0;
+}
+body .topbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: auto;
+    min-height: 88px;
+    margin: 0;
+    padding: 14px 36px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #ECE8E5;
+}
+body .topbar h1 { margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -.45px; }
+body .page-subtitle { margin: 0; font-size: 12px; color: #777777; }
+
+@media (max-width: 768px) {
+    body .sidebar { width: 72px; min-width: 72px; padding: 22px 9px; }
+    body .brand { justify-content: center; margin: 0 0 40px; }
+    body .brand-name,
+    body .sidebar-label,
+    body .nav-link span:not(.nav-icon),
+    body .sidebar-logout span,
+    body .admin-info { display: none; }
+    body .nav-link { justify-content: center; padding: 13px 5px; }
+    body .admin-profile { justify-content: center; padding: 0; }
+    body .main-content { margin-left: 72px; width: calc(100% - 72px); }
+    body .topbar { padding: 14px 18px; }
+}
+/* Kartu angka Manajemen Kamar: susunan sama dengan Dashboard */
+body .stat-card { position: relative; display: block; min-height: 145px; padding: 20px; }
+body .stat-card .stat-icon { position: absolute; top: 18px; right: 18px; width: 37px; height: 37px; font-size: 18px; }
+body .stat-card p { margin: 6px 44px 0 0; font-size: 12px; font-weight: 600; }
+body .stat-card h2 { margin: 24px 0 7px; font-size: 28px; line-height: 1.15; }
+body .stat-card span { font-size: 11px; color: #777777; }
+
+/* Ikon garis (SVG) */
+.ic { width: 18px; height: 18px; display: block; }
+body .nav-icon { display: flex; align-items: center; justify-content: center; }

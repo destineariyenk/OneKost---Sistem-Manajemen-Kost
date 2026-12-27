@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaduan | OneKost</title>
+    <link rel="stylesheet" href="../public/css/dashboard.css">
+    <link rel="stylesheet" href="../public/css/layout.css">
+    <link rel="stylesheet" href="../public/css/admin-pages.css">
+    <script src="../public/js/auth.js" defer></script>
+    <script src="../public/js/sidebar.js" defer></script>
+    <script src="../public/js/admin-data.js" defer></script>
+    <script src="../public/js/complaints.js" defer></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+        <a href="dashboard.html" class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </div>
+            <span class="brand-name">OneKost</span>
+        </a>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="nav-menu">
+            <!-- diisi oleh sidebar.js -->
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div class="admin-info">
+                    <strong id="adminEmail">Administrator</strong>
+                    <span>Admin OneKost</span>
+                </div>
+            </div>
+            <button type="button" class="sidebar-logout" id="logoutButton" title="Keluar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                <span>Keluar</span>
+            </button>
+        </div>
+
+    </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Pengaduan</h1>
+                    <p class="page-subtitle">Tinjau pengaduan penghuni dan hasil evaluasi AI.</p>
+                </div>
+            </header>
+            <section class="dashboard-content">
+                <div id="notice" class="notice" hidden></div>
+                <div class="summary-grid three">
+                    <article class="summary-card">
+                        <div class="card-top"><span class="card-label">Total Pengaduan</span><div class="card-icon blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></div></div>
+                        <h3 id="totalCount">-</h3>
+                        <p>Semua laporan masuk</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="card-top"><span class="card-label">Menunggu</span><div class="card-icon orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div>
+                        <h3 id="secondaryCount">-</h3>
+                        <p>Belum ditangani</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="card-top"><span class="card-label">Terakhir Diperbarui</span><div class="card-icon purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div>
+                        <h3 id="lastUpdated" class="small">-</h3>
+                        <p>Waktu muat data</p>
+                    </article>
+                </div>
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Daftar Pengaduan</h3>
+                            <p>Data diambil langsung dari server OneKost.</p>
+                        </div>
+                        <span class="table-count" id="rowCount">0 Pengaduan</span>
+                    </div>
+                    <div class="toolbar">
+                        <input id="searchInput" type="search" placeholder="Cari data..." aria-label="Cari data">
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>ID</th><th>PENGHUNI</th><th>PENGADUAN</th><th>GRADE</th><th>KEMIRIPAN</th><th>FALLBACK</th><th>STATUS</th><th>UBAH STATUS</th></tr></thead>
+                            <tbody id="tableBody" data-unit="Pengaduan"><tr><td colspan="8" class="empty">Memuat data...</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div class="table-bottom">
+                        <span id="tableInfo">Menampilkan 0 data</span>
+                        <button type="button" class="refresh-button" id="refreshButton">↻ Muat Ulang</button>
+                    </div>
+                </section>
+                <footer class="dashboard-footer"><span>© 2026 OneKost Admin Dashboard</span><span>OneKost Management System</span></footer>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -8,3 +8,7 @@ python-dotenv
 pytest
 httpx
 alembic
+pwdlib[argon2]
+PyJWT
+python-multipart
+APScheduler>=3.10,<4
