@@ -1,4 +1,4 @@
-# OneKost – Sistem Manajemen Kost
+# OneKost – Sistem Manajemen Kost - Kelompok 3
 
 **OneKost** merupakan aplikasi berbasis web yang dikembangkan untuk membantu pengelolaan operasional rumah kost secara terintegrasi. Aplikasi ini menyediakan pengelolaan data kamar, penghuni, penyewaan, pembayaran, pengaduan, serta monitoring aktivitas dalam satu sistem.
 
