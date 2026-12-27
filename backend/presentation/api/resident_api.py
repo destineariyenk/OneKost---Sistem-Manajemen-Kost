@@ -12,6 +12,8 @@ from backend.models.user import User
 from backend.models.sewa import Sewa
 from backend.models.tagihan import Tagihan
 from backend.models.pembayaran import Pembayaran
+from backend.data_access.tagihan_repository import TagihanRepository
+from backend.business_logic.tagihan_service import TagihanService
 
 
 router = APIRouter(
@@ -65,6 +67,14 @@ def resident_overview(
                 "status_tagihan": "Tidak ada sewa aktif"
             }
         }
+
+    # Siapkan tagihan periode berjalan dan maksimal satu bulan ke depan.
+    # Unique constraint (sewa_id, periode) mencegah tagihan duplikat.
+    TagihanService(TagihanRepository(db)).generate_bills_for_rental(
+        rental_id=rental.id,
+        commit=True,
+        include_next_month=True
+    )
 
     # Mengambil seluruh tagihan dari penyewaan aktif
     bills = (

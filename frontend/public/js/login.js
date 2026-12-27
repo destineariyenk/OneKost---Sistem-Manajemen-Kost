@@ -100,6 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
             formData.append("username", email);
             formData.append("password", password);
 
+            // CSR
             const response = await fetch(
                 `${API_BASE_URL}/auth/login`,
                 {
@@ -108,9 +109,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         "Content-Type": "application/x-www-form-urlencoded",
                         "Accept": "application/json"
                     },
+                    credentials: "include",
                     body: formData.toString()
                 }
             );
+
 
             const result = await response.json();
 

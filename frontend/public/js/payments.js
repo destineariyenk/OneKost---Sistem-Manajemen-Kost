@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="payment-detail-row">
                     <span>Tanggal Pembayaran</span>
-                    <strong>${esc(data.dibayar_pada || "-")}</strong>
+                    <strong>${esc(data.dibayar_pada || data.created_at || "-")}</strong>
                 </div>
 
                 <div class="payment-detail-row">
@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="payment-detail-row">
                     <span>Bukti Pembayaran</span>
-                    <strong>${esc(data.bukti_path)}</strong>
+                    <strong>${esc(data.bukti_path || "Tidak ada bukti transfer")}</strong>
                 </div>
 
                 ${
@@ -155,15 +155,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const query = search.value.toLowerCase();
         const status = filter.value;
 
-        let filtered = rows.filter(x =>
-            JSON.stringify(x).toLowerCase().includes(query)
-        );
+        let filtered = rows.filter(x => {
+            const searchable = [
+                x.kode, x.id, x.penghuni?.nama, x.penghuni?.email,
+                x.kamar?.nomor, x.metode, x.tagihan?.periode, x.status
+            ].join(" ").toLowerCase();
+            return searchable.includes(query);
+        });
 
         if (status) {
             filtered = filtered.filter(
-                x => x.status === status
+                x => String(x.status || "").toLowerCase() === status
             );
         }
+        filtered.sort((a, b) => Number(b.id) - Number(a.id));
 
         body.innerHTML = filtered.length
             ? filtered.map(x => `
@@ -240,10 +245,12 @@ document.addEventListener("DOMContentLoaded", () => {
             rows.length;
 
         document.getElementById("secondaryCount").textContent =
-            rows.filter(x => x.status === "menunggu").length;
+            rows.filter(x => String(x.status).toLowerCase() === "menunggu").length;
 
         document.getElementById("lastUpdated").textContent =
-            new Date().toLocaleTimeString("id-ID");
+            new Date().toLocaleTimeString("id-ID", {
+                hour: "2-digit", minute: "2-digit"
+            });
     }
 
     // ==========================================

@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
@@ -7,6 +8,7 @@ from backend.core.scheduler import (
     start_scheduler,
     stop_scheduler
 )
+from backend.presentation.rendering import router as rendering_router
 from backend.presentation.exception_handlers import (
     register_exception_handlers
 )
@@ -75,6 +77,10 @@ app.include_router(dashboard_router)
 app.include_router(resident_router)
 app.include_router(complaint_router)
 app.include_router(penghuni_router)
+app.include_router(rendering_router)
+
+# Static assets are served by the same origin as the FastAPI application.
+app.mount("/public", StaticFiles(directory="frontend/public"), name="public")
 
 
 # =====================================================

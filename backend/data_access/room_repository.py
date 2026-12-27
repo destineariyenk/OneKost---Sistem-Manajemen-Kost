@@ -24,7 +24,22 @@ class RoomRepository:
 
     # READ ALL
     def get_all(self):
-        return self.db.query(Kamar).all()
+        return self.db.query(Kamar).order_by(Kamar.nomor.asc()).all()
+
+    # Mengambil ID kamar yang sedang memiliki penyewaan aktif.
+    # Status aktual ditentukan dari tabel sewa, bukan hanya kolom
+    # status pada tabel kamar, agar data lama tetap tersinkron.
+    def get_active_room_ids(self):
+        from backend.models.sewa import Sewa
+
+        rows = (
+            self.db.query(Sewa.kamar_id)
+            .filter(Sewa.aktif.is_(True))
+            .distinct()
+            .all()
+        )
+
+        return {row[0] for row in rows}
 
     # READ BY ID
     def get_by_id(self, room_id):

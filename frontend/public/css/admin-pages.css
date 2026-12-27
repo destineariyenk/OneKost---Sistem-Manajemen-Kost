@@ -196,3 +196,28 @@ td.empty:first-child { color: #888888; font-weight: 400; }
 .btn-modal-close:hover {
     background: #df6733;
 }
+/* Payment page refinement */
+.payment-actions { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.payment-actions button { min-height:34px; padding:8px 11px; }
+.payment-detail-dialog { width:min(600px, calc(100% - 28px)); }
+.payment-modal-header { position:sticky; top:0; background:#fff; z-index:1; }
+.payment-modal-content { scrollbar-width:thin; }
+.payment-detail-row { gap:20px; }
+.payment-detail-row span { flex:0 0 42%; }
+.payment-detail-row strong { flex:1; }
+.payment-rejection-info { border:1px solid #f3c7c3; }
+.panel .table-wrapper { overflow-x:auto; }
+.panel table tbody tr:hover { background:#fffaf7; }
+.panel table td { vertical-align:middle; }
+.payment-actions .btn-detail { border:1px solid #e2e8f0; }
+.payment-actions .btn-verify { background:#e87542; }
+.payment-actions .btn-reject { border:1px solid #fecaca; }
+@media (max-width:640px) {
+  .payment-actions { min-width:145px; }
+  .payment-detail-row { flex-direction:column; gap:5px; }
+  .payment-detail-row span { flex:auto; }
+  .payment-detail-row strong { text-align:left; }
+  .payment-modal-header, .payment-modal-content { padding-left:17px; padding-right:17px; }
+}
+.payment-page-note { margin:0 0 16px; padding:12px 15px; border:1px solid #f3dfd2; border-radius:10px; background:#fffaf6; color:#76513e; font-size:12px; line-height:1.6; }
+.payment-page-note strong { color:#9b4d2b; }

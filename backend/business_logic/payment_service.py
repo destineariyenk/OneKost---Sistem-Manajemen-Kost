@@ -80,16 +80,22 @@ class PaymentService:
                 )
 
             remaining = repo.get_remaining_bill(tagihan_id)
+            pending_amount = repo.get_total_pending_payment(tagihan_id)
+            available_to_request = max(
+                remaining - pending_amount,
+                Decimal("0")
+            )
 
-            if remaining <= 0:
+            if available_to_request <= 0:
                 raise PembayaranTidakValidError(
                     "Tagihan sudah lunas."
                 )
 
-            if amount > remaining:
+            if amount > available_to_request:
                 raise PembayaranTidakValidError(
-                    f"Pembayaran melebihi sisa tagihan. "
-                    f"Sisa: Rp{remaining:,.2f}."
+                    "Nominal pembayaran melebihi sisa yang dapat diajukan "
+                    "setelah memperhitungkan pengajuan yang masih menunggu. "
+                    f"Maksimal pengajuan saat ini: Rp{available_to_request:,.2f}."
                 )
 
             payment_code = (

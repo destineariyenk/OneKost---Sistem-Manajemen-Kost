@@ -95,6 +95,19 @@ class PaymentRepository(IPaymentRepository):
 
         return Decimal(str(total))
 
+    def get_total_pending_payment(self, tagihan_id):
+        total = (
+            self.db.query(
+                func.coalesce(func.sum(Pembayaran.jumlah), 0)
+            )
+            .filter(
+                Pembayaran.tagihan_id == tagihan_id,
+                Pembayaran.status == "menunggu"
+            )
+            .scalar()
+        )
+        return Decimal(str(total))
+
     def get_remaining_bill(self, tagihan_id):
 
         bill = self.get_bill_by_id(tagihan_id)

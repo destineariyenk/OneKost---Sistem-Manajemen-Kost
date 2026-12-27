@@ -39,15 +39,24 @@ class TagihanService:
         self,
         start_date,
         today=None,
-        end_date=None
+        end_date=None,
+        future_months=0
     ):
 
         today = today or date.today()
 
         limit_date = today
 
+        if future_months > 0:
+            offset = 0
+            while self.calculate_anniversary(start_date, offset) <= today:
+                offset += 1
+            limit_date = self.calculate_anniversary(
+                start_date, offset + future_months - 1
+            )
+
         if end_date is not None:
-            limit_date = min(today, end_date)
+            limit_date = min(limit_date, end_date)
 
         periods = []
         month_offset = 0
@@ -72,7 +81,8 @@ class TagihanService:
         self,
         rental_id,
         today=None,
-        commit=True
+        commit=True,
+        include_next_month=False
     ):
 
         repo = self.tagihan_repository
@@ -89,7 +99,8 @@ class TagihanService:
         periods = self.get_due_periods(
             start_date=rental.tgl_masuk,
             today=today,
-            end_date=rental.tgl_keluar
+            end_date=rental.tgl_keluar,
+            future_months=1 if include_next_month and rental.aktif else 0
         )
 
         amount = Decimal(str(rental.kamar.harga))

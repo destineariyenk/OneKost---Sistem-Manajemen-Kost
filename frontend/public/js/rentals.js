@@ -1,110 +1,17 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-    const body = document.getElementById("tableBody");
-    const search = document.getElementById("searchInput");
-
-    let rows = [];
-
-    const esc = v => String(v ?? "-").replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    }[c]));
-
-    function render() {
-        const q = (search.value || "").toLowerCase();
-
-        let filtered = rows.filter(x =>
-            JSON.stringify(x).toLowerCase().includes(q)
-        );
-
-        body.innerHTML = filtered.length
-            ? filtered.map(x => `
-                <tr>
-                    <td>${esc(x.id)}</td>
-
-                    <td>
-                        ${esc(x.penghuni?.nama)}
-                    </td>
-
-                    <td>
-                        ${esc(x.kamar?.nomor)}
-                        ·
-                        ${esc(x.kamar?.tipe)}
-                    </td>
-
-                    <td>
-                        ${AdminData.rupiah(
-                            Number(x.kamar?.harga || 0)
-                        )}
-                    </td>
-
-                    <td>
-                        ${AdminData.date(x.tgl_masuk)}
-                    </td>
-
-                    <td>
-                        ${AdminData.status(
-                            x.aktif ? "aktif" : "selesai"
-                        )}
-                    </td>
-                </tr>
-            `).join("")
-            : `
-                <tr>
-                    <td colspan="6" class="empty">
-                        Tidak ada data yang sesuai.
-                    </td>
-                </tr>
-            `;
-
-        AdminData.count(filtered.length, rows.length);
-
-        document.getElementById("totalCount").textContent =
-            rows.length;
-
-        document.getElementById("secondaryCount").textContent =
-            rows.filter(x => x.aktif).length;
-
-        document.getElementById("lastUpdated").textContent =
-            new Date().toLocaleTimeString("id-ID");
-    }
-
-    async function load() {
-        body.innerHTML = `
-            <tr>
-                <td colspan="6" class="empty">
-                    Memuat data...
-                </td>
-            </tr>
-        `;
-
-        try {
-            const result = await AdminData.request("/rentals/");
-
-            rows = result.data || [];
-
-            render();
-
-        } catch (e) {
-            body.innerHTML = `
-                <tr>
-                    <td colspan="6" class="empty">
-                        ${esc(e.message)}
-                    </td>
-                </tr>
-            `;
-
-            AdminData.message(e.message);
-        }
-    }
-
-    search.addEventListener("input", render);
-
-    document.getElementById("refreshButton")
-        .addEventListener("click", load);
-
-    load();
+ const body=document.getElementById("tableBody"), search=document.getElementById("searchInput"); let rows=[];
+ const esc=v=>String(v??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function render(){const q=(search.value||"").toLowerCase();const filtered=rows.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+ body.innerHTML=filtered.length?filtered.map(x=>`<tr><td>${x.id}</td><td>${esc(x.penghuni?.nama)}</td><td>${esc(x.kamar?.nomor)} · ${esc(x.kamar?.tipe)}</td><td>${AdminData.rupiah(x.kamar?.harga)}</td><td>${AdminData.date(x.tgl_masuk)}</td><td>${AdminData.status(x.aktif?"aktif":"selesai")}</td><td>${x.aktif?`<button class="btn-detail" data-edit="${x.id}">Edit</button> <button class="btn-reject" data-checkout="${x.penghuni.id}">Checkout</button>`:"-"}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">Tidak ada data.</td></tr>`;
+ AdminData.count(filtered.length,rows.length);document.getElementById("totalCount").textContent=rows.length;document.getElementById("secondaryCount").textContent=rows.filter(x=>x.aktif).length;document.getElementById("lastUpdated").textContent=new Date().toLocaleTimeString("id-ID");}
+ async function load(){try{const r=await AdminData.request("/rentals/");rows=r.data||[];render();}catch(e){body.innerHTML=`<tr><td colspan="7">${esc(e.message)}</td></tr>`;AdminData.message(e.message);}}
+ async function add(){try{const [rr,pr]=await Promise.all([AdminData.request("/rooms/"),AdminData.request("/penghuni/")]);const rooms=(rr.data||[]).filter(x=>String(x.status).toLowerCase()==="tersedia");const residents=(pr.data||[]).filter(x=>!x.penyewaan_aktif);if(!rooms.length||!residents.length){alert("Pastikan tersedia kamar kosong dan penghuni yang belum memiliki penyewaan aktif.");return;}
+ const r=rooms.map(x=>`${x.id}: ${x.nomor} (${x.tipe})`).join("\n");const p=residents.map(x=>`${x.id}: ${x.nama}`).join("\n");const kamar_id=Number(prompt("Pilih ID kamar:\n"+r));if(!kamar_id)return;const penghuni_id=Number(prompt("Pilih ID penghuni:\n"+p));if(!penghuni_id)return;const tgl_masuk=prompt("Tanggal masuk (YYYY-MM-DD):",new Date().toISOString().slice(0,10));if(!tgl_masuk)return;
+ await AdminData.request("/rentals/",{method:"POST",body:JSON.stringify({kamar_id,penghuni_id,tgl_masuk})});alert("Penyewaan berhasil dibuat.");await load();
+ }catch(e){alert(e.message);}}
+ async function edit(id){const x=rows.find(v=>v.id===Number(id));if(!x)return;const kamar_id=prompt("ID kamar baru:",x.kamar.id);if(kamar_id===null)return;const penghuni_id=prompt("ID penghuni baru:",x.penghuni.id);if(penghuni_id===null)return;const tgl_masuk=prompt("Tanggal masuk (YYYY-MM-DD):",x.tgl_masuk);if(tgl_masuk===null)return;try{await AdminData.request(`/rentals/${id}`,{method:"PUT",body:JSON.stringify({kamar_id:Number(kamar_id),penghuni_id:Number(penghuni_id),tgl_masuk})});alert("Penyewaan diperbarui.");await load();}catch(e){alert(e.message);}}
+ async function checkout(id){if(!confirm("Proses checkout penghuni ini?"))return;try{await AdminData.request(`/rentals/checkout/${id}`,{method:"POST"});alert("Checkout berhasil.");await load();}catch(e){alert(e.message);}}
+ body.addEventListener("click",e=>{const a=e.target.closest("[data-edit]"),c=e.target.closest("[data-checkout]");if(a)edit(a.dataset.edit);if(c)checkout(c.dataset.checkout);});
+ document.getElementById("addRentalButton")?.addEventListener("click",add);search.addEventListener("input",render);document.getElementById("refreshButton").addEventListener("click",load);load();
 });

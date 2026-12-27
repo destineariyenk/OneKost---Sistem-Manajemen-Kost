@@ -76,6 +76,7 @@ def get_all_rooms(
 ):
     repository = RoomRepository(db)
     rooms = repository.get_all()
+    occupied_room_ids = repository.get_active_room_ids()
 
     return {
         "success": True,
@@ -85,7 +86,12 @@ def get_all_rooms(
                 "nomor": room.nomor,
                 "tipe": room.tipe,
                 "harga": str(room.harga),
-                "status": room.status
+                # Sewa aktif menjadi sumber kebenaran status kamar.
+                "status": (
+                    "terisi"
+                    if room.id in occupied_room_ids
+                    else "tersedia"
+                )
             }
             for room in rooms
         ]

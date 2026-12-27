@@ -16,6 +16,7 @@ const $ = (id) => document.getElementById(id);
 
 // State
 let bills = [];
+let complaints = [];
 
 
 /* =========================================================
@@ -237,10 +238,13 @@ function updatePaymentLimit() {
     const option = select.selectedOptions[0];
     const input = $("paymentAmount");
 
+    const paymentButton = $("paymentButton");
+
     if (!option || !option.value) {
         input.value = "";
         input.max = "";
         input.disabled = true;
+        paymentButton.disabled = true;
         return;
     }
 
@@ -248,7 +252,12 @@ function updatePaymentLimit() {
 
     input.disabled = false;
     input.max = String(remaining);
-    input.placeholder = `Maksimal ${remaining}`;
+    input.placeholder = `Maksimal ${formatMoney(remaining)}`;
+    input.setAttribute("max", String(remaining));
+    input.setAttribute("inputmode", "numeric");
+    const amount = Number(input.value);
+    paymentButton.disabled =
+        !Number.isFinite(amount) || amount <= 0 || amount > remaining;
 }
 
 
@@ -363,9 +372,119 @@ async function submitPayment(event) {
 
     } finally {
 
-        button.disabled = false;
         button.textContent = "Ajukan Pembayaran";
+        updatePaymentLimit();
 
+    }
+}
+
+
+/* =========================================================
+   PENGADUAN PENGHUNI
+   ========================================================= */
+
+function formatDateTime(value) {
+    if (!value) return "-";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "-";
+
+    return new Intl.DateTimeFormat("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    }).format(date);
+}
+
+function showComplaintFeedback(message, type = "success") {
+    const feedback = $("complaintFeedback");
+    feedback.textContent = message;
+    feedback.className = type;
+}
+
+function renderComplaints() {
+    const body = $("complaintsBody");
+
+    if (!complaints.length) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="4">Belum ada pengaduan. Silakan kirim pengaduan melalui formulir di atas.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    body.innerHTML = complaints.map((item) => `
+        <tr>
+            <td>${escapeHTML(formatDateTime(item.dibuat_pada))}</td>
+            <td class="complaint-content">${escapeHTML(item.isi)}</td>
+            <td>
+                ${item.grade ? `Prioritas ${escapeHTML(item.grade)}` : "-"}
+            </td>
+            <td>${statusBadge(item.status)}</td>
+        </tr>
+    `).join("");
+}
+
+async function loadComplaints() {
+    const body = $("complaintsBody");
+
+    try {
+        complaints = await apiRequest("/complaints/mine");
+        if (!Array.isArray(complaints)) complaints = [];
+        renderComplaints();
+    } catch (error) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="4">${escapeHTML(error.message)}</td>
+            </tr>
+        `;
+        showComplaintFeedback(
+            `Riwayat pengaduan gagal dimuat: ${error.message}`,
+            "error"
+        );
+    }
+}
+
+async function submitComplaint(event) {
+    event.preventDefault();
+
+    const button = $("complaintButton");
+    const input = $("complaintText");
+    const isi = input.value.trim();
+
+    if (isi.length < 5) {
+        showComplaintFeedback(
+            "Pengaduan minimal 5 karakter.",
+            "error"
+        );
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Mengirim...";
+
+    try {
+        await apiRequest("/complaints/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ isi })
+        });
+
+        input.value = "";
+        showComplaintFeedback(
+            "Pengaduan berhasil dikirim. Admin akan menindaklanjuti pengaduan Anda.",
+            "success"
+        );
+
+        await loadComplaints();
+    } catch (error) {
+        showComplaintFeedback(error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Kirim Pengaduan";
     }
 }
 
@@ -380,9 +499,26 @@ document.addEventListener("DOMContentLoaded", () => {
         weekday: "long", day: "numeric", month: "long", year: "numeric"
     }).format(new Date());
 
-    $("paymentForm").addEventListener(
+    $("paymentForm").addEventListener("submit", submitPayment);
+
+    $("paymentAmount").addEventListener("input", () => {
+        const selected = bills.find(
+            bill => Number(bill.id) === Number($("billSelect").value)
+        );
+        const remaining = Number(selected?.sisa || 0);
+        const amount = Number($("paymentAmount").value);
+        $("paymentButton").disabled =
+            !selected || !Number.isFinite(amount) || amount <= 0 || amount > remaining;
+    });
+
+    $("billSelect").addEventListener("change", () => {
+        $("paymentAmount").value = "";
+        updatePaymentLimit();
+    });
+
+    $("complaintForm").addEventListener(
         "submit",
-        submitPayment
+        submitComplaint
     );
 
     $("refreshButton").addEventListener(
@@ -401,5 +537,6 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     loadDashboard();
+    loadComplaints();
 
 });

@@ -80,15 +80,15 @@
                             <h3>Daftar Penyewaan</h3>
                             <p>Data diambil langsung dari server OneKost.</p>
                         </div>
-                        <span class="table-count" id="rowCount">0 Penyewaan</span>
+                        <button type="button" class="refresh-button" id="addRentalButton">+ Tambah Penyewaan</button><span class="table-count" id="rowCount">0 Penyewaan</span>
                     </div>
                     <div class="toolbar">
                         <input id="searchInput" type="search" placeholder="Cari data..." aria-label="Cari data">
                     </div>
                     <div class="table-wrapper">
                         <table>
-                            <thead><tr><th>ID</th><th>PENGHUNI</th><th>KAMAR</th><th>HARGA / BULAN</th><th>TANGGAL MASUK</th><th>STATUS</th></tr></thead>
-                            <tbody id="tableBody" data-unit="Penyewaan"><tr><td colspan="6" class="empty">Memuat data...</td></tr></tbody>
+                            <thead><tr><th>ID</th><th>PENGHUNI</th><th>KAMAR</th><th>HARGA / BULAN</th><th>TANGGAL MASUK</th><th>STATUS</th><th>AKSI</th></tr></thead>
+                            <tbody id="tableBody" data-unit="Penyewaan"><tr><td colspan="7" class="empty">Memuat data...</td></tr></tbody>
                         </table>
                     </div>
                     <div class="table-bottom">

@@ -5,11 +5,14 @@ from datetime import date
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, joinedload
+from sqlalchemy import func
 from backend.models.penghuni import Penghuni
 from backend.core.database import get_db
 from backend.core.dependencies import get_current_admin
 from backend.models.user import User
 from backend.models.sewa import Sewa
+from backend.models.kamar import Kamar
+from backend.models.tagihan import Tagihan
 
 from backend.data_access.rental_repository import RentalRepository
 from backend.data_access.room_repository import RoomRepository
@@ -26,6 +29,12 @@ class RentalCreate(BaseModel):
     kamar_id: int = Field(gt=0)
     penghuni_id: int = Field(gt=0)
     tgl_masuk: date
+
+
+class RentalUpdate(BaseModel):
+    kamar_id: int | None = Field(default=None, gt=0)
+    penghuni_id: int | None = Field(default=None, gt=0)
+    tgl_masuk: date | None = None
 
 
 def get_rental_service(db: Session = Depends(get_db)):
@@ -119,6 +128,10 @@ def create_rental(
     current_admin: User = Depends(get_current_admin)
 ):
 
+    if data.tgl_masuk < date.today():
+        # Backdated rentals are allowed for migration/testing and historical correction.
+        pass
+
     rental = service.create_rental(
         kamar_id=data.kamar_id,
         penghuni_id=data.penghuni_id,
@@ -136,6 +149,38 @@ def create_rental(
         }
     }
 
+
+
+
+# =====================================================
+# ADMIN - MENGUBAH PENYEWAAN AKTIF
+# =====================================================
+
+@router.put("/{rental_id}")
+def update_rental(
+    rental_id: int,
+    data: RentalUpdate,
+    service: RentalService = Depends(get_rental_service),
+    current_admin: User = Depends(get_current_admin)
+):
+    rental = service.update_rental(
+        rental_id=rental_id,
+        kamar_id=data.kamar_id,
+        penghuni_id=data.penghuni_id,
+        tgl_masuk=data.tgl_masuk
+    )
+
+    return {
+        "success": True,
+        "message": "Penyewaan berhasil diperbarui.",
+        "data": {
+            "id": rental.id,
+            "kamar_id": rental.kamar_id,
+            "penghuni_id": rental.penghuni_id,
+            "tgl_masuk": rental.tgl_masuk.isoformat(),
+            "aktif": rental.aktif
+        }
+    }
 
 # =====================================================
 # ADMIN - CHECKOUT PENGHUNI

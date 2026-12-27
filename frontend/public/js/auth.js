@@ -1,8 +1,9 @@
 
+"use strict";
+
 const API_BASE_URL = "http://127.0.0.1:8000";
 
 const Auth = {
-    // Menyimpan token dan identitas pengguna
     saveSession(data) {
         if (!data.access_token || !data.user) {
             throw new Error("Respons login tidak lengkap.");
@@ -12,12 +13,10 @@ const Auth = {
         sessionStorage.setItem("user", JSON.stringify(data.user));
     },
 
-    // Mengambil token
     getToken() {
         return sessionStorage.getItem("access_token");
     },
 
-    // Mengambil identitas pengguna
     getUser() {
         const user = sessionStorage.getItem("user");
 
@@ -29,12 +28,10 @@ const Auth = {
         }
     },
 
-    // Memeriksa apakah pengguna sudah login
     isAuthenticated() {
         return Boolean(this.getToken() && this.getUser());
     },
 
-    // Request API dengan JWT
     async apiFetch(endpoint, options = {}) {
         const token = this.getToken();
 
@@ -49,7 +46,8 @@ const Auth = {
             `${API_BASE_URL}${endpoint}`,
             {
                 ...options,
-                headers
+                headers,
+                credentials: "include"
             }
         );
 
@@ -62,7 +60,6 @@ const Auth = {
         return response;
     },
 
-    // Memastikan pengguna memiliki role yang diizinkan
     requireAuth(allowedRoles = []) {
         if (!this.isAuthenticated()) {
             window.location.replace("login.html");
@@ -82,13 +79,16 @@ const Auth = {
         return true;
     },
 
-    // Menghapus sesi
     clearSession() {
         sessionStorage.removeItem("access_token");
         sessionStorage.removeItem("user");
+
+        fetch(`${API_BASE_URL}/auth/logout`, {
+            method: "POST",
+            credentials: "include"
+        }).catch(() => {});
     },
 
-    // Logout
     logout() {
         this.clearSession();
         window.location.replace("login.html");

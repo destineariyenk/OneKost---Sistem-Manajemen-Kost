@@ -1,5 +1,5 @@
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Response
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
@@ -27,6 +27,7 @@ def get_auth_service(db: Session = Depends(get_db)):
 
 @router.post("/login")
 def login(
+    response: Response,
     form_data: OAuth2PasswordRequestForm = Depends(),
     service: AuthService = Depends(get_auth_service)
 ):
@@ -45,6 +46,17 @@ def login(
             headers={"WWW-Authenticate": "Bearer"}
         )
 
+    # HttpOnly cookie digunakan oleh halaman SSR; JWT response tetap dipertahankan
+    # agar kompatibel dengan API client dan mekanisme CSR yang sudah ada.
+    response.set_cookie(
+        key="onekost_access_token",
+        value=result["access_token"],
+        httponly=True,
+        secure=False,  # aktifkan True saat deployment HTTPS
+        samesite="lax",
+        max_age=1800,
+        path="/"
+    )
     return {
         "success": True,
         "message": "Login berhasil.",
@@ -69,3 +81,15 @@ def get_me(
             "role": current_user.role
         }
     }
+
+
+@router.post("/logout")
+def logout(response: Response):
+    """Menghapus cookie autentikasi yang dipakai untuk SSR."""
+    response.delete_cookie(
+        key="onekost_access_token",
+        path="/",
+        httponly=True,
+        samesite="lax"
+    )
+    return {"success": True, "message": "Logout berhasil."}

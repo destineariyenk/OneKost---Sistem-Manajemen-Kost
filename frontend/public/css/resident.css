@@ -85,3 +85,91 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .payment-form { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
 .payment-form button { padding: 0 22px; height: 43px; }
 @media (max-width: 1000px) { .payment-form { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* Pengaduan penghuni */
+.complaint-form {
+    display: grid;
+    gap: 9px;
+}
+.complaint-form label {
+    font-size: 12px;
+    font-weight: 650;
+}
+.complaint-form textarea {
+    width: 100%;
+    min-height: 112px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid #E5E0DD;
+    border-radius: 9px;
+    color: #292B32;
+    background: #FFFFFF;
+    font: 12px/1.6 inherit;
+    font-family: inherit;
+    outline: none;
+}
+.complaint-form textarea:focus {
+    border-color: #F47745;
+    box-shadow: 0 0 0 3px rgba(244,119,69,.12);
+}
+.complaint-form-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.complaint-form-bottom small,
+.form-hint {
+    color: #777777;
+    font-size: 11px;
+}
+.complaint-form button {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #F47745;
+    color: #FFFFFF;
+    font: 700 12px inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+.complaint-form button:hover {
+    background: #E96535;
+}
+.complaint-form button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+#complaintFeedback {
+    margin: 12px 0;
+    font-size: 12px;
+}
+#complaintFeedback.success { color: #197A55; }
+#complaintFeedback.error { color: #B83E39; }
+.complaint-content {
+    min-width: 220px;
+    max-width: 560px;
+    white-space: normal !important;
+    line-height: 1.55;
+}
+
+/* Payment experience refinement */
+#bayar .payment-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+#bayar .payment-form label { display:flex; flex-direction:column; gap:8px; color:#45464d; font-size:12px; font-weight:650; }
+#bayar .payment-form select,
+#bayar .payment-form input { width:100%; min-height:44px; padding:0 12px; border:1px solid #e6e2df; border-radius:9px; background:#fff; color:#292b32; font:inherit; outline:none; }
+#bayar .payment-form select:focus,
+#bayar .payment-form input:focus { border-color:#f47745; box-shadow:0 0 0 3px rgba(244,119,69,.12); }
+#bayar .payment-form button { grid-column:1/-1; min-height:44px; border:0; border-radius:9px; background:#f47745; color:#fff; font-weight:700; cursor:pointer; }
+#bayar .payment-form button:hover { background:#e96535; }
+#bayar .payment-form button:disabled { opacity:.5; cursor:not-allowed; }
+#feedback { padding:10px 12px; border-radius:8px; font-size:12px; }
+#feedback:empty { display:none; }
+#feedback.success { background:#edf8f1; color:#197a55; }
+#feedback.error { background:#fff0ef; color:#b83e39; }
+#bayar .form-hint { margin-top:12px; line-height:1.6; }
+#riwayat .table-wrap, #tagihan .table-wrap { overflow-x:auto; }
+@media(max-width:640px) { #bayar .payment-form { grid-template-columns:1fr; } #bayar .payment-form button { grid-column:auto; } }

@@ -215,12 +215,58 @@
 
                 </form>
 
-                <p id="feedback" role="status"></p>
+                <p class="form-hint">Pengajuan akan berstatus menunggu sampai diverifikasi Admin. Pembayaran hanya dapat diajukan untuk tagihan yang masih memiliki sisa.</p>
+                <p id="feedback" role="status" aria-live="polite"></p>
 
             </section>
 
 
             </div>
+
+            <!-- PENGADUAN PENGHUNI -->
+            <section class="panel" id="pengaduan">
+                <div class="panel-head">
+                    <div>
+                        <h3>Pengaduan Saya</h3>
+                        <p>Sampaikan kendala kamar atau fasilitas kepada pengelola kost.</p>
+                    </div>
+                </div>
+
+                <form id="complaintForm" class="complaint-form">
+                    <label for="complaintText">Isi Pengaduan</label>
+                    <textarea
+                        id="complaintText"
+                        name="isi"
+                        rows="4"
+                        minlength="5"
+                        maxlength="5000"
+                        placeholder="Contoh: Lampu kamar tidak dapat dinyalakan..."
+                        required
+                    ></textarea>
+                    <div class="complaint-form-bottom">
+                        <small>Maksimal 5.000 karakter. Pengaduan akan diteruskan kepada Admin.</small>
+                        <button type="submit" id="complaintButton">Kirim Pengaduan</button>
+                    </div>
+                </form>
+
+                <p id="complaintFeedback" role="status" aria-live="polite"></p>
+
+                <div class="table-wrap complaint-history">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Pengaduan</th>
+                                <th>Kategori</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaintsBody">
+                            <tr><td colspan="4">Memuat riwayat pengaduan...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
             <!-- RIWAYAT PEMBAYARAN -->
             <section class="panel" id="riwayat">
